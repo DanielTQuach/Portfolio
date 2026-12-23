@@ -1,4 +1,38 @@
 (function () {
+  const navLinks = Array.from(document.querySelectorAll('.sidebar__nav a[href^="#"]'));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  if (!navLinks.length || !sections.length) return;
+
+  const setActive = (id) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", link.getAttribute("href") === `#${id}`);
+    });
+  };
+
+  const updateActive = () => {
+    const focusY = window.innerHeight * 0.28;
+    let current = sections[0];
+
+    sections.forEach((section) => {
+      if (section.getBoundingClientRect().top <= focusY) current = section;
+    });
+
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) {
+      current = sections[sections.length - 1];
+    }
+
+    setActive(current.id);
+  };
+
+  window.addEventListener("scroll", updateActive, { passive: true });
+  window.addEventListener("resize", updateActive);
+  updateActive();
+})();
+
+(function () {
   const list = document.querySelector(".projects-list");
   if (!list) return;
 
