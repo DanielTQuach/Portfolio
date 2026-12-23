@@ -53,9 +53,11 @@
     });
   }
 
+  const gridQuery = window.matchMedia("(min-width: 768px) and (max-width: 1023px), (min-width: 1200px)");
+
   function update() {
     frame = 0;
-    if (motionQuery.matches) {
+    if (motionQuery.matches || gridQuery.matches) {
       reset();
       return;
     }
@@ -123,6 +125,7 @@
   });
 
   motionQuery.addEventListener("change", requestUpdate);
+  gridQuery.addEventListener("change", requestUpdate);
   window.addEventListener("scroll", requestUpdate, { passive: true });
   window.addEventListener("resize", requestUpdate, { passive: true });
   update();
